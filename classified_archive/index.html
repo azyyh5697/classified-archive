@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="description" content="CLASSIFIED ARCHIVE — 原創世界觀與人物資料庫">
+  <title>CLASSIFIED ARCHIVE — Central Database</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Classified Archive 首頁">
+        <span class="brand-mark">CA<span> / </span>07</span>
+        <span class="brand-name">CLASSIFIED<br><b>ARCHIVE</b></span>
+      </a>
+      <div class="side-label">DATABASE MENU <span>資料庫導覽</span></div>
+      <nav class="nav" aria-label="主導覽">
+        <button class="nav-item active" data-view="home"><span class="nav-index">00</span><span>總覽 <small>OVERVIEW</small></span><i>↗</i></button>
+        <button class="nav-item" data-view="world"><span class="nav-index">01</span><span>世界觀 <small>WORLD DATABASE</small></span><i>↗</i></button>
+        <button class="nav-item" data-view="species"><span class="nav-index">02</span><span>種族索引 <small>SPECIES INDEX</small></span><i>↗</i></button>
+        <button class="nav-item" data-view="characters"><span class="nav-index">03</span><span>人物檔案 <small>CHARACTER FILES</small></span><i>↗</i></button>
+        <button class="nav-item" data-view="organizations"><span class="nav-index">04</span><span>組織資料 <small>ORGANIZATIONS</small></span><i>↗</i></button>
+        <button class="nav-item" data-view="records"><span class="nav-index">05</span><span>研究紀錄 <small>RESEARCH RECORDS</small></span><i>↗</i></button>
+        <button class="nav-item" data-view="independent"><span class="nav-index">06</span><span>獨立作品 <small>INDEPENDENT ARCHIVES</small></span><i>↗</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-line"><span class="status-dot"></span> SYSTEM ONLINE</div>
+        <div class="side-version">BUILD 0.1.0 // LOCAL DATABASE</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="開啟導覽">☰</button>
+        <div class="breadcrumb">ARCHIVE <span>/</span> <b id="crumb">OVERVIEW</b></div>
+        <div class="top-meta"><span class="access"><i></i> ACCESS: AUTHORIZED</span><span class="clock" id="clock">--:--:--</span></div>
+      </header>
+
+      <section class="view active-view" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> CENTRAL INTELLIGENCE DATABASE <span class="eyebrow-code">CA-07 / 2026</span></div>
+            <h1>CLASSIFIED<br><em>ARCHIVE</em><span class="title-period">.</span></h1>
+            <p class="hero-sub">一座收錄世界、生命與未知事物的資料庫。<br>每一份檔案，都是通往另一個敘事的入口。</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-jump="world">進入資料庫 <span>ENTER DATABASE&nbsp; ↗</span></button>
+              <div class="hero-note">ESTABLISHED <b>—</b> UNDEFINED</div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="抽象科技檔案視覺">
+            <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div>
+            <div class="core"><span>CA</span><small>07</small></div>
+            <div class="crosshair crosshair-a">+</div><div class="crosshair crosshair-b">+</div>
+            <div class="visual-caption">FIG. 00 — ARCHIVE CORE<br><span>DATA IS NEVER COMPLETE</span></div>
+            <div class="visual-coord">N 00° 00' 00"<br>E 00° 00' 00"</div>
+          </div>
+          <div class="hero-foot"><span>INFORMATION / MEMORY / EXISTENCE</span><span>SCROLL TO EXPLORE&nbsp; ↓</span></div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">INDEX / 01</div><h2>資料庫索引 <span>DATABASE INDEX</span></h2></div>
+          <p>選擇一個分類以檢視收錄內容。<br>SELECT A DIRECTORY TO EXPLORE.</p>
+        </div>
+        <div class="index-grid">
+          <button class="index-card" data-jump="world"><span class="card-no">01 / WORLD</span><span class="card-symbol">⌖</span><strong>世界觀資料庫</strong><small>WORLD DATABASE</small><span class="card-bottom">HISTORY · GEOGRAPHY · RULES <b>↗</b></span></button>
+          <button class="index-card" data-jump="species"><span class="card-no">02 / BIOLOGY</span><span class="card-symbol">⌬</span><strong>種族索引</strong><small>SPECIES INDEX</small><span class="card-bottom">LIFEFORM · ORIGIN · TRAITS <b>↗</b></span></button>
+          <button class="index-card" data-jump="characters"><span class="card-no">03 / PERSONNEL</span><span class="card-symbol">◉</span><strong>人物檔案</strong><small>CHARACTER FILES</small><span class="card-bottom">IDENTITY · PROFILE · LINKS <b>↗</b></span></button>
+          <button class="index-card" data-jump="organizations"><span class="card-no">04 / FACTIONS</span><span class="card-symbol">▤</span><strong>組織資料</strong><small>ORGANIZATIONS</small><span class="card-bottom">INSTITUTION · POWER · ORDER <b>↗</b></span></button>
+          <button class="index-card" data-jump="records"><span class="card-no">05 / DOCUMENTS</span><span class="card-symbol">▧</span><strong>研究紀錄</strong><small>RESEARCH RECORDS</small><span class="card-bottom">REPORTS · EXPERIMENTS · EVENTS <b>↗</b></span></button>
+          <button class="index-card" data-jump="independent"><span class="card-no">06 / OTHER WORLDS</span><span class="card-symbol">⧉</span><strong>獨立作品檔案</strong><small>INDEPENDENT ARCHIVES</small><span class="card-bottom">SEPARATE UNIVERSES <b>↗</b></span></button>
+        </div>
+
+        <div class="bottom-strip">
+          <div><span class="strip-label">DATABASE STATUS</span><strong><i class="status-dot"></i> OPERATIONAL</strong></div>
+          <div><span class="strip-label">REGISTERED FILES</span><strong>— <small>AWAITING INPUT</small></strong></div>
+          <div><span class="strip-label">ACCESS LEVEL</span><strong>LEVEL 01 <small>/ GENERAL</small></strong></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-directory">
+        <div class="directory-head">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DIRECTORY / <span id="dir-code">01</span></div>
+          <h1 id="dir-title">世界觀資料庫</h1>
+          <p id="dir-subtitle">WORLD DATABASE</p>
+        </div>
+        <div class="directory-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜尋此分類 / SEARCH DIRECTORY" autocomplete="off"></label>
+          <span class="result-count" id="resultCount">0 RECORDS</span>
+        </div>
+        <div class="record-grid" id="recordGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>目前尚無收錄資料。<br><span>NO RECORDS HAVE BEEN ADDED.</span></div>
+        <div class="directory-foot">END OF DIRECTORY <span>CA-07 // DATA SUBJECT TO REVISION</span></div>
+      </section>
+
+      <footer class="footer"><span>CLASSIFIED ARCHIVE © 2026</span><span>FICTIONAL DATABASE / PERSONAL WORLD-BUILDING PROJECT</span><span>VERSION 0.1.0</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
