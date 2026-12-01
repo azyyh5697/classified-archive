@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -36,7 +37,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuToggle" aria-label="開啟導覽">☰</button>
         <div class="breadcrumb">ARCHIVE <span>/</span> <b id="crumb">OVERVIEW</b></div>
-        <div class="top-meta"><span class="access"><i></i> ACCESS: AUTHORIZED</span><span class="clock" id="clock">--:--:--</span></div>
+        <div class="top-meta"><button class="admin-entry" id="adminToggle" type="button">管理入口 <span>ADMIN ↗</span></button><span class="access"><i></i> ACCESS: AUTHORIZED</span><span class="clock" id="clock">--:--:--</span></div>
       </header>
 
       <section class="view active-view" id="view-home">
@@ -93,6 +94,57 @@
         <div class="record-grid" id="recordGrid"></div>
         <div class="empty-state" id="emptyState" hidden>目前尚無收錄資料。<br><span>NO RECORDS HAVE BEEN ADDED.</span></div>
         <div class="directory-foot">END OF DIRECTORY <span>CA-07 // DATA SUBJECT TO REVISION</span></div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="directory-head">
+          <div class="eyebrow"><span class="eyebrow-line"></span> CONTROL ROOM / ADMINISTRATION</div>
+          <h1>管理控制台</h1>
+          <p>ADMINISTRATOR ACCESS // CLASSIFIED ARCHIVE</p>
+        </div>
+        <div id="adminLogin" class="admin-login-panel">
+          <div class="admin-panel-kicker">AUTHENTICATION REQUIRED / 01</div>
+          <h2>管理員登入</h2>
+          <p>請使用已加入 Supabase Authentication，且已登記於 admin_users 的管理員帳號。</p>
+          <form id="adminLoginForm" class="admin-form admin-login-form">
+            <label>電子郵件 <input id="adminEmail" type="email" autocomplete="username" required></label>
+            <label>密碼 <input id="adminPassword" type="password" autocomplete="current-password" required></label>
+            <button class="primary-btn" type="submit">登入控制台 <span>AUTHENTICATE ↗</span></button>
+            <div id="adminLoginMessage" class="admin-message" role="status"></div>
+          </form>
+        </div>
+        <div id="adminWorkspace" hidden>
+          <div class="admin-toolbar">
+            <div><div class="admin-panel-kicker">SESSION / VERIFIED</div><strong id="adminIdentity">ADMINISTRATOR</strong></div>
+            <button class="secondary-btn" id="adminLogout" type="button">登出 / LOG OUT</button>
+          </div>
+          <div class="admin-layout">
+            <aside class="admin-categories" id="adminCategories"></aside>
+            <div class="admin-content">
+              <div class="admin-list-head">
+                <div><div class="admin-panel-kicker">RECORD MANAGEMENT</div><h2 id="adminCategoryTitle">資料管理</h2></div>
+                <button class="primary-btn admin-add-btn" id="adminNewRecord" type="button">新增檔案 <span>NEW +</span></button>
+              </div>
+              <div id="adminRecordList" class="admin-record-list"></div>
+              <form id="adminRecordForm" class="admin-record-form" hidden>
+                <div class="admin-form-heading"><div><div class="admin-panel-kicker">RECORD EDITOR</div><h3 id="adminFormTitle">新增資料</h3></div><button class="text-button" id="adminCancelEdit" type="button">取消 ×</button></div>
+                <div id="adminFields" class="admin-fields"></div>
+                <div class="admin-image-section">
+                  <div class="admin-panel-kicker">ATTACHMENTS / IMAGE FILES</div>
+                  <div id="adminExistingImages" class="admin-existing-images"></div>
+                  <label class="upload-control">選擇圖片 <input id="adminImageFiles" type="file" accept="image/*" multiple></label>
+                  <p>圖片將上傳至 archive-images 儲存空間，並連結至目前檔案。</p>
+                </div>
+                <div class="admin-form-actions">
+                  <button class="secondary-btn" id="adminSaveDraft" type="button">儲存草稿</button>
+                  <button class="primary-btn" id="adminPublish" type="button">發布檔案 <span>PUBLISH ↗</span></button>
+                  <button class="danger-btn" id="adminDelete" type="button" hidden>刪除此檔案</button>
+                </div>
+                <div id="adminFormMessage" class="admin-message" role="status"></div>
+              </form>
+            </div>
+          </div>
+        </div>
       </section>
 
       <footer class="footer"><span>CLASSIFIED ARCHIVE © 2026</span><span>FICTIONAL DATABASE / PERSONAL WORLD-BUILDING PROJECT</span><span>VERSION 0.1.0</span></footer>
