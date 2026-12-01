@@ -64,3 +64,5 @@
 .danger-btn{border-color:rgba(190,105,90,.45);color:#d49a8c}
 @media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-content{padding:15px}.top-meta{gap:8px}.admin-entry{padding:7px 8px}}
 @media(max-width:520px){.admin-fields{grid-template-columns:1fr}.admin-fields label.wide{grid-column:auto}.admin-login-panel{padding:22px;margin:28px auto}.admin-record-row{align-items:flex-start;flex-direction:column}.admin-row-actions{width:100%}}
+/* Keep hidden recovery/login panels hidden despite component display rules. */
+#adminLoginForm[hidden],#passwordRecoveryForm[hidden]{display:none!important}

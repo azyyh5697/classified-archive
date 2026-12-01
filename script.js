@@ -58,6 +58,35 @@ async function refreshAdminSession(){
   if(error||!membership){await window.archiveSupabase.auth.signOut();$("adminLogin").hidden=false;$("adminWorkspace").hidden=true;$("adminLoginMessage").textContent=error?`權限確認失敗：${error.message}`:"此帳號尚未登記為網站管理員。";return;}
   $("adminLogin").hidden=true;$("adminWorkspace").hidden=false;$("adminIdentity").textContent=session.user.email||"VERIFIED ADMINISTRATOR";renderAdminCategories();await selectAdminCategory(adminKey);
 }
+function showRecoveryForm(){
+  currentKey="admin";navItems.forEach(b=>b.classList.toggle("active",b.dataset.view==="admin"));
+  homeView.classList.remove("active-view");directoryView.classList.remove("active-view");adminView.classList.add("active-view");
+  crumb.textContent="PASSWORD RECOVERY";$("adminLogin").hidden=false;$("adminWorkspace").hidden=true;
+  $("adminLoginForm").hidden=true;$("passwordRecoveryForm").hidden=false;$("recoveryMessage").textContent="請設定至少 8 個字元的新密碼。";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showLoginForm(message=""){
+  $("adminLogin").hidden=false;$("adminWorkspace").hidden=true;
+  $("adminLoginForm").hidden=false;$("passwordRecoveryForm").hidden=true;
+  $("adminLoginMessage").textContent=message;$("recoveryPassword").value="";$("recoveryPasswordConfirm").value="";
+}
+$("forgotPasswordButton").addEventListener("click",async()=>{
+  const email=$("adminEmail").value.trim();
+  if(!email){$("adminLoginMessage").textContent="請先輸入帳號電子郵件，再點選忘記密碼。";$("adminEmail").focus();return;}
+  $("adminLoginMessage").textContent="正在寄送重設郵件……";
+  const {error}=await window.archiveSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/"});
+  $("adminLoginMessage").textContent=error?`寄送失敗：${error.message}`:"如果此電子郵件已註冊，Supabase 將寄送密碼重設連結。請查看收件匣及垃圾郵件。";
+});
+$("cancelRecoveryButton").addEventListener("click",()=>showLoginForm("請使用新密碼登入。"));
+$("passwordRecoveryForm").addEventListener("submit",async e=>{
+  e.preventDefault();const password=$("recoveryPassword").value,confirmPassword=$("recoveryPasswordConfirm").value;
+  if(password.length<8){$("recoveryMessage").textContent="新密碼至少需要 8 個字元。";return;}
+  if(password!==confirmPassword){$("recoveryMessage").textContent="兩次輸入的密碼不一致。";return;}
+  $("recoveryMessage").textContent="正在更新密碼……";
+  const {error}=await window.archiveSupabase.auth.updateUser({password});
+  if(error){$("recoveryMessage").textContent=`更新失敗：${error.message}`;return;}
+  await window.archiveSupabase.auth.signOut();showLoginForm("密碼已更新成功，請使用新密碼登入。");
+});
 $("adminLoginForm").addEventListener("submit",async e=>{
   e.preventDefault();$("adminLoginMessage").textContent="正在驗證……";
   const {error}=await window.archiveSupabase.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
@@ -133,5 +162,8 @@ $("adminDelete").addEventListener("click",async()=>{
   try{await Promise.all(Object.keys(directories).map(k=>loadRecords(k)));}catch(e){console.error("Archive initialization:",e);}
   const total=Object.values(cache).reduce((n,rows)=>n+rows.length,0),label=document.querySelector(".bottom-strip > div:nth-child(2) strong");
   if(label)label.innerHTML=`${total} <small>REGISTERED FILES</small>`;
-  window.archiveSupabase.auth.onAuthStateChange(()=>{if(currentKey==="admin")setTimeout(refreshAdminSession,0);});
+  window.archiveSupabase.auth.onAuthStateChange((event)=>{
+    if(event==="PASSWORD_RECOVERY"){showRecoveryForm();return;}
+    if(currentKey==="admin")setTimeout(refreshAdminSession,0);
+  });
 })();

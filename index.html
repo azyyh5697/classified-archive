@@ -109,7 +109,16 @@
             <label>電子郵件 <input id="adminEmail" type="email" autocomplete="username" required></label>
             <label>密碼 <input id="adminPassword" type="password" autocomplete="current-password" required></label>
             <button class="primary-btn" type="submit">登入控制台 <span>AUTHENTICATE ↗</span></button>
+            <button class="text-button" id="forgotPasswordButton" type="button">忘記密碼？寄送重設連結</button>
             <div id="adminLoginMessage" class="admin-message" role="status"></div>
+          </form>
+          <form id="passwordRecoveryForm" class="admin-form admin-login-form" hidden>
+            <div class="admin-panel-kicker">PASSWORD RECOVERY / NEW CREDENTIAL</div>
+            <label>新密碼 <input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>確認新密碼 <input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button class="primary-btn" type="submit">儲存新密碼 <span>UPDATE PASSWORD ↗</span></button>
+            <button class="text-button" id="cancelRecoveryButton" type="button">返回登入</button>
+            <div id="recoveryMessage" class="admin-message" role="status"></div>
           </form>
         </div>
         <div id="adminWorkspace" hidden>
